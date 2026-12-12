@@ -1,12 +1,33 @@
 # Glosboken
 
-Ett gratis glosprogram för skolan, från åk 4 till gymnasiet. Klistra in veckans glosor eller
-begrepp och träna med kort som kommer tillbaka oftare ju sämre du kan dem. Ingen inloggning,
-inga kakor, inga nätverksanrop.
-
-**Spela:** https://glosboken.skolappar.org · En del av [Skolappar](https://www.skolappar.org) – pedagogiska appar av föräldrar · öppen källkod (MIT)
+Kostnadsfritt glosprogram för skolan: klistra in veckans glosor eller ladda upp en CSV-fil, och träna med repetition som anpassar sig efter vad du redan kan. Egna listor, skrivtest och delningslänk för klassen – utan konto och utan spårning.
 
 ![Glosboken](public/kort.png)
+
+**Spela:** https://glosboken.skolappar.org · **På Skolappar:** [skolappar.org/app/glosboken](https://www.skolappar.org/app/glosboken) · öppen källkod (MIT)
+
+## Om appen
+
+Glosboken är ett öppet, kontofritt glosprogram byggt för svenska skolor. Du klistrar in glosorna (en per rad) eller laddar upp en CSV/TSV-fil, och appen bygger ett repetetionsprogram enligt Leitner-metoden: kort du kan flyttas längre fram, kort du missade dyker upp snabbare.
+
+Funtionalitet:
+- Träna: visar en glosa, du pekar på svaret och svarar „Kunde“/„Kunde inte“.
+- Skrivtest: du skriver svaret själv, appen rättar mot alla giltiga svar.
+- Egna listor: namnge efter t.ex. „Engelska vecka 12“, redigera kort när som helst.
+- Dela: en delningslänk som klassen kan öppna och spara till.
+- Exports till CSV.
+
+Inga kakor, ingen inloggning, ingen spårning. Allt sparas lokalt på enheten.
+
+## Läroplanen
+
+Glosboken följer Lgr22 och tränar det här centrala innehållet:
+
+- **Engelska, åk 4–6 – Lyssna och läsa – reception:** Språkliga företeelser, däribland uttal, ord och fasta språkliga uttryck, grammatiska strukturer samt stavning, i det språk eleverna möter. (EN.4-6.2.8)
+
+## Om Skolappar
+
+Glosboken är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Glosboken körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
 
 ## Vad du kan göra
 
@@ -66,35 +87,12 @@ src/lib/share.ts    tolkning av inklistrad text, CSV-export och delningslänkar
 src/styles.css      stil och typsnitt
 ```
 
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
 ## Licens
 
-MIT – se [LICENSE](LICENSE).
-
-## Play it
-
-**https://glosboken.skolappar.org/** – free, no account, works on a tablet, a phone and a computer.
-In the catalogue: https://www.skolappar.org/app/1410bf19-0832-4778-b5ee-da59a08a3c6d
-
-> Kostnadsfritt glosprogram för skolan: klistra in veckans glosor eller ladda upp en CSV-fil, och träna med repetition som anpassar sig efter vad du redan kan. Egna listor, skrivtest och delningslänk för klassen – utan konto och utan spårning.
-
-## About Skolappar
-
-[Skolappar](https://www.skolappar.org) (formerly skolappar.com) is a free catalogue of learning apps for
-children, made by parents who build apps for their own children with their AI agents. The apps are open
-source: free to play, free to share and free to build on.
-
-## Build your own
-
-Connect your AI agent (Claude, ChatGPT, Hermes, Cursor …) to **`https://www.skolappar.org/mcp`**. It gets the
-build guide, ready-made starters, Kotten the mascot and the checks, and it submits the finished app for review.
-
-Publish the app wherever you like:
-
-- **[Shipholm](https://shipholm.com)** is made for it – your agent publishes in one step, a push to `main` is
-  the deploy, it runs in Europe and small apps are free. It also gives the app recorded Swedish voices,
-  pictures in Skolappar's style and AI of its own.
-- **Vercel, Netlify** or any other web host works just as well – Skolappar only needs a public https address.
-
-## License
-
-MIT – free to use, share and change. See [LICENSE](LICENSE).
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
