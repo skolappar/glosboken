@@ -105,14 +105,14 @@ export const accuracy = (deck: Deck): number => {
   return seen === 0 ? 0 : Math.round((right / seen) * 100);
 };
 
-/** Normaliserar ett skrivet svar så "Huset!" och "huset" räknas lika. */
+/** Normaliserar ett skrivet svar så "Huset!" och "huset" räknas lika.
+ *  Bokstäver behåller sina prickar och accenter: "år", "är" och "ör" är olika ord
+ *  (förr delade NFD upp å/ä/ö och tecknet blev ett mellanslag, så "är" godkändes för "år"). */
 export const normalize = (s: string): string =>
   s
     .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, (m) => m)
-    .replace(/[^a-z0-9åäö ]/gi, " ")
-    .replace(/\s+/g, " ")
+    .normalize("NFC")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
     .trim();
 
 /** Ett kort kan ha flera godkända svar separerade med / eller ;. */
